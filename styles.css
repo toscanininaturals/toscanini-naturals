@@ -173,3 +173,10 @@ button .tn-icon,a .tn-icon{pointer-events:none}
 .tn-wa-order .tn-icon{width:22px;height:22px}
 .tn-wa-note{display:flex;gap:8px;align-items:flex-start;background:#eefaf2;border:1px solid #bfe8cd;color:#146c3a;border-radius:14px;padding:11px 14px;font-size:13px;font-weight:800;line-height:1.7;margin:10px 0}
 .tn-wa-note .tn-icon{width:18px;height:18px;flex:0 0 18px;margin-top:2px}
+
+/* v12 discount badge + admin offer toggle */
+.product{position:relative}
+.tn-discount{position:absolute;top:52px;inset-inline-start:12px;z-index:3;background:linear-gradient(135deg,#e08bab,var(--rose));color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:5px 13px;box-shadow:0 8px 20px rgba(198,93,130,.35);pointer-events:none}
+.tn-offer-toggle{width:auto!important;white-space:nowrap;border:0;border-radius:999px;padding:8px 16px!important;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;background:#eefaf2!important;color:#146c3a!important;border:1.5px solid #bfe8cd!important}
+.tn-offer-toggle.off{background:var(--pink)!important;color:var(--navy)!important;border-color:var(--pink2)!important}
+.tn-offer-toggle:disabled{opacity:.55;cursor:wait}
