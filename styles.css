@@ -308,3 +308,17 @@ footer{background:#2E7977!important;color:#f7f1e3!important}footer h3,footer p,f
 .icon-btn{color:#511F27!important;border-color:rgba(46,121,119,.45)!important;background:#fffaf0!important}
 .toast{background:linear-gradient(135deg,#2E7977,#511F27)!important}
 input:focus,select:focus,textarea:focus{border-color:#2E7977!important;box-shadow:0 0 0 4px rgba(46,121,119,.18)!important}
+
+/* v19 language toggle RTL LTR */
+.lang-btn{height:44px;min-width:58px;padding:0 14px;border-radius:999px;border:2px solid #2E7977;background:#511F27;color:#fff;font-weight:900;font-family:inherit;cursor:pointer;font-size:14px}
+.lang-btn:hover{background:#2E7977}
+html[dir=ltr] body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:left}
+html[dir=ltr] .mainnav{direction:ltr}
+html[dir=ltr] .hero-text{direction:ltr;text-align:left;align-items:flex-start}
+html[dir=ltr] .hero-points{direction:ltr}
+html[dir=ltr] .pbody,html[dir=ltr] .cart-item,html[dir=ltr] .drawer-box,html[dir=ltr] .modal-box,html[dir=ltr] .admin,html[dir=ltr] form{text-align:left}
+html[dir=ltr] .pbody h3,html[dir=ltr] .price-row,html[dir=ltr] .section-title{text-align:left}
+html[dir=ltr] .wa-float{inset-inline-start:auto;inset-inline-end:16px}
+html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea{text-align:left}
+html[dir=rtl] .lang-btn{font-family:inherit}
+@media(max-width:900px){.lang-btn{min-width:50px;height:40px;padding:0 10px;font-size:13px}}
