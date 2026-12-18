@@ -371,3 +371,9 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(247,241,227,.85),tra
 input,select,textarea{background:rgba(255,255,255,.78)!important;border:1px solid rgba(19,44,74,.22)!important}
 @media(max-width:900px){.header,.trust,.bottomnav{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}body{background-attachment:scroll}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v26 compact hero + solid navy all buttons no gradient */
+.hero{min-height:380px!important;margin-top:16px!important;border-radius:28px!important}.hero-text{padding:38px 44px!important}.hero h1{font-size:clamp(36px,4vw,54px)!important}.hero p{font-size:16.5px!important}.hero .cta,.hero .btn{padding:13px 34px!important;font-size:15.5px!important}.hero-points{margin-top:24px!important;gap:18px!important}.hero-img{min-height:380px!important}
+.btn,.cta,.add-btn,.addbtn,button[class*=add],.product button:not(.fav):not(.heart),.pbody button,.lang-btn,.filter.active,.chip.active{background:#132c4a!important;background-image:none!important;color:#fff!important;border-color:#132c4a!important}
+.btn:hover,.cta:hover,.add-btn:hover,button[class*=add]:hover,.product button:not(.fav):not(.heart):hover{background:#0d2440!important;background-image:none!important}
+@media(max-width:900px){.hero{min-height:0!important;margin-top:12px!important}.hero-img{height:220px!important;min-height:220px!important}.hero-text{padding:24px 22px 30px!important}.hero h1{font-size:34px!important}.hero p{font-size:15px!important}.hero-points{margin-top:18px!important;gap:14px!important}}
