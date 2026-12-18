@@ -130,3 +130,7 @@ button .tn-icon,a .tn-icon{pointer-events:none}
 #searchBar #searchClose{padding:0!important;width:44px!important;height:44px!important;flex:0 0 44px}
 #searchBar .tn-recent-clear{background:none!important;padding:0!important;width:auto!important}
 .tn-admin-search .tn-admin-clear{padding:0!important;width:30px!important;height:30px!important}
+
+/* v9.2 chip pills + hide native search cancel */
+#searchBar .tn-chip{border:1.5px solid rgba(198,93,130,.45)!important;background:#fffafc!important;border-radius:999px!important}
+#searchBar input::-webkit-search-cancel-button,.tn-admin-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
