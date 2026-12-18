@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toscanini-naturals.pages.dev/sitemap.xml
+Sitemap: https://toscanininaturals.github.io/toscanini-naturals/sitemap-github.xml
+
+
+
