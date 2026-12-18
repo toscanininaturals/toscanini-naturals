@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toscanini Naturals | توسكانيني ناتشورالز</title>
+<meta name="description" content="Toscanini Naturals - منتجات طبيعية للشعر والبشرة والجسم والبادي سبلاش. توصيل لكل مصر 80 جنيه ومجاني داخل الفيوم.">
+<link rel="icon" href="fddbd6867fc1dac3b926308d5aa4c23a29f9405d68156a62ab8eb95e93c7e89c.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">توصيل لكل مصر 80 جنيه • التوصيل مجاني داخل الفيوم • الدفع عند الاستلام / فودافون كاش / إنستاباي</div>
+<header class="header">
+<button class="iconbtn" id="menuBtn" aria-label="القائمة">☰</button>
+<a class="brand" href="#home" aria-label="Toscanini Naturals"><img class="logo" src="fddbd6867fc1dac3b926308d5aa4c23a29f9405d68156a62ab8eb95e93c7e89c.jpg" alt="Toscanini Naturals tree logo"></a>
+<div class="head-actions"><button class="iconbtn" id="searchBtn" aria-label="بحث">⌕</button><button class="iconbtn cartbtn" id="cartBtn" aria-label="السلة">🛒<span id="cartCount">0</span></button></div>
+<nav class="mainnav" id="mainNav"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">عن توسكانيني</a><a href="#offers">العروض</a><a href="#contact">تواصل معنا</a><button id="accountBtn" class="navbtn">حسابي</button><a href="#admin" id="adminLink" class="hidden">لوحة التحكم</a></nav>
+</header>
+<div class="searchbar hidden" id="searchBar"><input id="searchInput" type="search" placeholder="ابحثي عن منتج... سيرم، شامبو، سبلاش"><button id="searchClose">×</button></div>
+<main id="home">
+<section class="hero">
+<div class="hero-text"><span class="eyebrow">TOSCANINI NATURALS</span><h1>جمالك يبدأ<br>من الطبيعة</h1><p>سيروم الشعر الطبيعي ومنتجات عناية مختارة بعناية للشعر والبشرة والجسم.</p><a class="cta" href="#products">تسوقي الآن</a>
+<div class="hero-points"><span>🌿<b>مكونات طبيعية</b></span><span>🛡️<b>بدون مواد ضارة</b></span><span>✨<b>نتائج ملحوظة</b></span></div></div>
+<div class="hero-img"><img src="0187a0f77e6cc14d9abf876fe10885ce559f9787de48f2095cf3b3068cbfea42.jpg" alt="Toscanini Serum"></div>
+</section>
+<section class="section cats"><h2>تسوقي حسب الفئة</h2><div class="cat-row" id="catRow"></div></section>
+<section class="trust"><div>🚚<b>شحن سريع</b><small>لكل مصر</small></div><div>🛡️<b>منتجات آمنة</b><small>عناية لطيفة</small></div><div>🌿<b>مكونات طبيعية</b><small>اختيار بعناية</small></div><div>💬<b>دعم واتساب</b><small>01122617227</small></div></section>
+<section class="section" id="products"><div class="sec-head"><h2 id="productsTitle">الأكثر مبيعاً</h2><button class="linkbtn" id="showAll">عرض الكل</button></div><div class="filters" id="filters"></div><div class="grid" id="productGrid"></div><p class="empty hidden" id="emptyMsg">لا توجد منتجات مطابقة حالياً.</p></section>
+<section class="offers" id="offers"><div><span>عروض لفترة محدودة</span><h2>اكتشفي العروض</h2><p>تابعي قسم العروض، واطلبي بسهولة عبر الموقع أو واتساب.</p><button class="cta light" data-cat="offers">اكتشفي العروض</button></div><img src="92d73de7453b387347a9fdfb543577a7bf17b7e91d27701509cd9e67ce67ba77.jpg" alt="Toscanini Body Splash collection"></section>
+<section class="section about" id="about"><img src="fddbd6867fc1dac3b926308d5aa4c23a29f9405d68156a62ab8eb95e93c7e89c.jpg" alt="Toscanini Naturals logo"><div><h2>عن توسكانيني</h2><p>Toscanini Naturals علامة عناية طبيعية تقدم منتجات للشعر والبشرة والجسم والبادي سبلاش، بتصميم نظيف ومكونات مختارة بعناية لروتين يومي بسيط وفاخر.</p><ul><li>توصيل لكل مصر: 80 جنيه</li><li>التوصيل مجاني داخل الفيوم</li><li>متاح الاستلام من المكان (Pickup)</li><li>الدفع: عند الاستلام، فودافون كاش، إنستاباي</li></ul></div></section>
+<section class="section admin hidden" id="admin"><h2>لوحة التحكم</h2><p id="adminMsg"></p>
+<div class="admin-grid"><form id="productForm" class="cardform"><h3>إضافة / تعديل منتج</h3><input type="hidden" id="pId"><label>الاسم بالعربية<input id="pNameAr" required></label><label>الاسم بالإنجليزية<input id="pNameEn" required></label><label>الفئة<select id="pCat"><option value="hair">عناية بالشعر</option><option value="skin">عناية بالبشرة</option><option value="body">عناية بالجسم</option><option value="splash">بادي سبلاش وعطور</option><option value="offers">العروض</option></select></label><label>السعر (جنيه)<input id="pPrice" type="number" min="0" required></label><label>سعر قبل الخصم (اختياري)<input id="pOldPrice" type="number" min="0"></label><label>الوصف<textarea id="pDesc" rows="3"></textarea></label><label>الأنواع (افصلي بفاصلة)<input id="pVariants" placeholder="Vanilla Heaven, Velvet Sugar"></label><label>رابط صورة أو Google Drive<input id="pImage" placeholder="https://drive.google.com/file/d/.../view"></label><label>أو ارفعي صورة (تُضغط تلقائياً)<input id="pFile" type="file" accept="image/*"></label><img id="pPreview" class="preview hidden" alt="معاينة"><label class="check"><input type="checkbox" id="pOffer"> يظهر في العروض</label><label class="check"><input type="checkbox" id="pBest" checked> الأكثر مبيعاً</label><button class="cta">حفظ المنتج</button><button type="button" class="linkbtn" id="seedBtn">نشر المنتجات الافتراضية في Firebase</button></form>
+<div><h3>المنتجات الحالية</h3><div id="adminProducts"></div><h3>الطلبات</h3><div id="adminOrders">سجلي دخولك كأدمن لعرض الطلبات.</div><h3>العملاء</h3><div id="adminCustomers"></div></div></div></section>
+</main>
+<footer id="contact"><img src="fddbd6867fc1dac3b926308d5aa4c23a29f9405d68156a62ab8eb95e93c7e89c.jpg" alt="Toscanini Naturals"><h2>TOSCANINI NATURALS</h2><p>جمالك يبدأ من الطبيعة</p><div class="social"><a href="https://wa.me/201122617227" target="_blank" rel="noopener">واتساب 01122617227</a><a href="https://instagram.com/toscanini.128" target="_blank" rel="noopener">إنستجرام</a><a href="https://facebook.com/share/1EFQkjqw6S/" target="_blank" rel="noopener">فيسبوك</a></div><small>© Toscanini Naturals — التوصيل 80 جنيه لكل مصر ومجاني داخل الفيوم</small></footer>
+<a class="wa-float" href="https://wa.me/201122617227?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Toscanini%20Naturals%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">💬 اطلبي عبر واتساب</a>
+<nav class="bottomnav"><a href="#home">⌂<span>الرئيسية</span></a><a href="#products">▦<span>المنتجات</span></a><button id="favBtn">♡<span>المفضلة</span></button><button id="accountBtn2">◉<span>حسابي</span></button><button id="cartBtn2">🛒<span>السلة</span></button></nav>
+<div class="drawer hidden" id="cartDrawer"><div class="drawer-box"><button class="close" data-close="cartDrawer">×</button><h2>سلة التسوق</h2><div id="cartItems"></div><div class="totals" id="cartTotals"></div>
+<form id="checkoutForm"><h3>بيانات الطلب</h3><input id="cName" placeholder="الاسم بالكامل" required><input id="cPhone" placeholder="رقم الموبايل / واتساب" required><select id="cGov" required><option value="">المحافظة</option></select><input id="cCity" placeholder="المدينة / المركز"><input id="cAddress" placeholder="العنوان بالتفصيل"><textarea id="cNotes" placeholder="ملاحظات (اختياري)"></textarea><label>طريقة الاستلام<select id="cDelivery"><option value="delivery">توصيل للمنزل</option><option value="pickup">استلام من المكان (Pickup)</option></select></label><label>طريقة الدفع<select id="cPayment"><option>الدفع عند الاستلام</option><option>فودافون كاش</option><option>إنستاباي</option></select></label><button class="cta wide">تأكيد الطلب</button><button type="button" class="cta wide whatsapp" id="waOrder">إرسال الطلب واتساب</button></form></div></div>
+<div class="drawer hidden" id="accountDrawer"><div class="drawer-box small"><button class="close" data-close="accountDrawer">×</button><img class="logo" src="fddbd6867fc1dac3b926308d5aa4c23a29f9405d68156a62ab8eb95e93c7e89c.jpg" alt="Toscanini Naturals"><h2>حسابي</h2><p id="userInfo">سجلي دخولك بحساب جوجل لحفظ بياناتك ومتابعة طلباتك.</p><button class="cta wide" id="googleBtn">تسجيل الدخول بجوجل</button><button class="linkbtn hidden" id="signOutBtn">تسجيل الخروج</button><div id="myOrders"></div></div></div>
+<div class="drawer hidden" id="productModal"><div class="drawer-box small" id="productModalBox"></div></div>
+<div class="toast hidden" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body></html>
