@@ -664,3 +664,6 @@ if(file)file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;c
 document.getElementById('prodClear').onclick=()=>{form.reset();fileImg='';const hid=form.querySelector('input[type=hidden]');if(hid)hid.value='';upd();toast('جاهز لإضافة منتج جديد');if(nameAr)nameAr.focus()};
 setInterval(upd,1500);upd()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();setTimeout(build,1200)})();
+
+/* v36 dashboard hidden unless admin signed in */
+(function(){function apply(){const a=document.getElementById('admin');if(!a)return;const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);a.style.display=ok?'':'none';a.classList.toggle('hidden',!ok);const g=document.getElementById('adminGate');if(g)g.style.display=ok?'':'none';document.querySelectorAll('.admin-nav-link').forEach(l=>{l.style.display=ok?'':'none'})}setInterval(apply,500);apply();if(auth)auth.onAuthStateChanged(()=>setTimeout(apply,200))})();
