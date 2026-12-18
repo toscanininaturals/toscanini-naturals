@@ -347,3 +347,146 @@ function setupAll(){setupCustomer();setupAdmin();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(setupAll,90));
 else setTimeout(setupAll,90);
 })();
+
+/* v10 admin dashboard stats + v11 WhatsApp-only checkout (no Firestore orders) */
+(function(){
+function icon(n){return window.tnSvg?window.tnSvg(n):'';}
+function fmt(n){return Number(n||0).toLocaleString('ar-EG');}
+function toDate(v){if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d;}
+function sameDay(d){if(!d)return false;const n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();}
+function countUp(el,target,suffix){
+ if(!el)return;const start=performance.now(),dur=750;
+ function step(t){const p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3);
+  el.innerHTML=fmt(Math.round(target*e))+(suffix?' <small>'+suffix+'</small>':'');
+  if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);}
+let statsLoaded=false,statsBusy=false;
+function setupStats(){
+ const admin=document.getElementById('admin');
+ if(!admin||document.getElementById('tnStats'))return;
+ const wrap=document.createElement('div');wrap.className='tn-stats';wrap.id='tnStats';
+ wrap.innerHTML='<div class="tn-stats-head"><div><h3>نظرة عامة على المتجر</h3><p id="tnStatsUpdated">جارٍ تحميل البيانات...</p></div>'
+ +'<button type="button" id="tnStatsRefresh">'+icon('sparkles')+'تحديث البيانات</button></div>'
+ +'<div class="tn-stats-grid">'
+ +'<div class="tn-stat orders"><div class="tn-stat-icon">'+icon('package')+'</div><div class="tn-stat-label">إجمالي الطلبات</div><div class="tn-stat-value" id="tnStatOrders">—</div><div class="tn-stat-sub" id="tnStatOrdersSub">الطلبات الجديدة تصل عبر واتساب</div></div>'
+ +'<div class="tn-stat revenue"><div class="tn-stat-icon">'+icon('card')+'</div><div class="tn-stat-label">إجمالي الإيرادات</div><div class="tn-stat-value" id="tnStatRevenue">—</div><div class="tn-stat-sub" id="tnStatRevenueSub">متوسط قيمة الطلب: —</div><div class="tn-bars" id="tnRevenueBars"></div><div class="tn-bars-label">إيرادات آخر ٧ أيام</div></div>'
+ +'<div class="tn-stat customers"><div class="tn-stat-icon">'+icon('user')+'</div><div class="tn-stat-label">العملاء</div><div class="tn-stat-value" id="tnStatCustomers">—</div><div class="tn-stat-sub" id="tnStatCustomersSub">حسابات مسجلة بجوجل</div></div>'
+ +'<div class="tn-stat products"><div class="tn-stat-icon">'+icon('bag')+'</div><div class="tn-stat-label">المنتجات</div><div class="tn-stat-value" id="tnStatProducts">—</div><div class="tn-stat-sub" id="tnStatProductsSub">—</div></div>'
+ +'</div>';
+ const anchor=admin.querySelector('.tn-admin-global')||admin.querySelector('.admin-grid');
+ if(anchor)admin.insertBefore(wrap,anchor);else admin.appendChild(wrap);
+ document.getElementById('tnStatsRefresh').addEventListener('click',()=>{loadStats(true);try{if(typeof loadAdminData==='function')loadAdminData();}catch(e){}});
+ const ordersBox=document.getElementById('adminOrders');
+ if(ordersBox&&!document.getElementById('tnOrdersNote')){
+  const note=document.createElement('div');note.id='tnOrdersNote';note.className='tn-wa-note';
+  note.innerHTML=icon('message')+'<span>الطلبات الجديدة تصل عبر واتساب فقط ولا تُحفظ في قاعدة البيانات. القائمة بالأسفل للطلبات المسجلة سابقاً على الموقع إن وُجدت.</span>';
+  ordersBox.parentNode.insertBefore(note,ordersBox);}
+}
+async function loadStats(force){
+ if(statsBusy)return;
+ try{if(typeof isAdmin!=='function'||!isAdmin()||!db)return;}catch(e){return;}
+ if(statsLoaded&&!force)return;
+ statsBusy=true;
+ const btn=document.getElementById('tnStatsRefresh');if(btn)btn.classList.add('loading');
+ try{
+  const [oSnap,cSnap]=await Promise.all([db.collection('orders').get(),db.collection('customers').get()]);
+  const orders=oSnap.docs.map(d=>Object.assign({id:d.id},d.data()));
+  const customers=cSnap.docs.map(d=>Object.assign({id:d.id},d.data()));
+  const valid=orders.filter(o=>!/cancel|ملغ/.test(String(o.status||'')));
+  const revenue=valid.reduce((s,o)=>s+(Number(o.total)||0),0);
+  const newCount=orders.filter(o=>/^(new|جديد)$/.test(String(o.status||'new').trim())).length;
+  const todayOrders=orders.filter(o=>sameDay(toDate(o.createdAt))).length;
+  const todayRevenue=valid.filter(o=>sameDay(toDate(o.createdAt))).reduce((s,o)=>s+(Number(o.total)||0),0);
+  const aov=valid.length?Math.round(revenue/valid.length):0;
+  const newCustomers=customers.filter(c=>sameDay(toDate(c.createdAt))).length;
+  const offers=products.filter(p=>p.offer).length,best=products.filter(p=>p.best).length;
+  countUp(document.getElementById('tnStatOrders'),orders.length);
+  countUp(document.getElementById('tnStatRevenue'),revenue,'جنيه');
+  countUp(document.getElementById('tnStatCustomers'),customers.length);
+  countUp(document.getElementById('tnStatProducts'),products.length);
+  document.getElementById('tnStatOrdersSub').innerHTML='<b>'+fmt(newCount)+'</b> طلب جديد • <b>'+fmt(todayOrders)+'</b> اليوم<br>الطلبات الجديدة تصل عبر واتساب';
+  document.getElementById('tnStatRevenueSub').innerHTML='متوسط قيمة الطلب: <b>'+fmt(aov)+' جنيه</b> • اليوم: <b>'+fmt(todayRevenue)+' جنيه</b>';
+  document.getElementById('tnStatCustomersSub').innerHTML='حسابات مسجلة بجوجل'+(newCustomers?' • <b>'+fmt(newCustomers)+'</b> جديد اليوم':'');
+  document.getElementById('tnStatProductsSub').innerHTML='<b>'+fmt(offers)+'</b> في العروض • <b>'+fmt(best)+'</b> الأكثر مبيعاً';
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+   const sum=valid.filter(o=>{const od=toDate(o.createdAt);return od&&od.getFullYear()===d.getFullYear()&&od.getMonth()===d.getMonth()&&od.getDate()===d.getDate();}).reduce((s,o)=>s+(Number(o.total)||0),0);
+   days.push({d:d,sum:sum});}
+  const max=Math.max.apply(null,days.map(x=>x.sum).concat([1]));
+  document.getElementById('tnRevenueBars').innerHTML=days.map((x,i)=>'<i class="'+(i===6?'today':'')+'" style="height:'+Math.max(10,Math.round(x.sum/max*100))+'%" title="'+x.d.toLocaleDateString('ar-EG')+': '+fmt(x.sum)+' جنيه"></i>').join('');
+  document.getElementById('tnStatsUpdated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+  statsLoaded=true;
+ }catch(e){
+  const u=document.getElementById('tnStatsUpdated');if(u)u.textContent='تعذّر تحميل البيانات، جرّبي تحديث البيانات';
+ }finally{statsBusy=false;if(btn)btn.classList.remove('loading');}
+}
+/* WhatsApp-only checkout */
+function val(id){const el=document.getElementById(id);return el?String(el.value||'').trim():'';}
+function waMessage(){
+ const o=(typeof orderData==='function')?orderData():{};
+ const c=o.customer||{};
+ const t=(typeof totals==='function')?totals():{sub:0,ship:0,total:0};
+ const items=(o.items&&o.items.length?o.items:cart).map(it=>{
+  const qty=Number(it.qty||it.quantity||1),price=Number(it.price||0);
+  const name=it.nameAr||it.name||'منتج';
+  return '• '+name+(it.variant?' ('+it.variant+')':'')+' × '+qty+' = '+fmt(price*qty)+' جنيه';});
+ const pickup=val('cDelivery')==='pickup';
+ const lines=['*طلب جديد من Toscanini Naturals*','----------------','*المنتجات:*'].concat(items).concat([
+  '----------------',
+  'المجموع الفرعي: '+fmt(t.sub)+' جنيه',
+  pickup?'الاستلام: من المكان (Pickup)':('الشحن: '+(t.ship?fmt(t.ship)+' جنيه':'مجاني داخل الفيوم')),
+  '*الإجمالي: '+fmt(t.total)+' جنيه*',
+  'طريقة الدفع: '+(o.payment||val('cPayment')||'عند الاستلام'),
+  '----------------',
+  'الاسم: '+(c.name||val('cName')),
+  'الموبايل: '+(c.phone||val('cPhone'))]);
+ if(!pickup){lines.push('المحافظة: '+(c.gov||val('cGov')));
+  if(c.city||val('cCity'))lines.push('المدينة / المنطقة: '+(c.city||val('cCity')));
+  if(c.address||val('cAddress'))lines.push('العنوان: '+(c.address||val('cAddress')));}
+ const notes=o.notes||val('cNotes');if(notes)lines.push('ملاحظات: '+notes);
+ return lines.join('\n');}
+function sendWhatsAppOrder(e){
+ if(e)e.preventDefault();
+ if(!cart.length){toast('السلة فارغة');return;}
+ const name=val('cName'),phone=val('cPhone').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const pickup=val('cDelivery')==='pickup';
+ function bad(id,msg){toast(msg);const el=document.getElementById(id);if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'});}}
+ if(name.length<2)return bad('cName','من فضلك اكتبي الاسم');
+ if(phone.replace(/\D/g,'').length<10)return bad('cPhone','من فضلك اكتبي رقم موبايل صحيح');
+ if(!pickup&&!val('cGov'))return bad('cGov','من فضلك اختاري المحافظة');
+ if(!pickup&&val('cAddress').length<5)return bad('cAddress','من فضلك اكتبي العنوان بالتفصيل');
+ const details={name:name,phone:val('cPhone'),gov:val('cGov'),city:val('cCity'),address:val('cAddress')};
+ try{localStorage.setItem('tn_customer_details',JSON.stringify(details));}catch(err){}
+ /* Keep Google customer data saved (optional sign-in); orders are NOT written to Firestore */
+ try{if(user&&db){db.collection('customers').doc(user.uid).set(Object.assign({},details,{email:user.email||'',name:details.name||user.displayName||'',updatedAt:new Date()}),{merge:true}).catch(()=>{});}}catch(err){}
+ const url='https://wa.me/201122617227?text='+encodeURIComponent(waMessage());
+ window.open(url,'_blank');
+ cart=[];try{saveCart();}catch(err){try{localStorage.setItem('tn_cart','[]');}catch(e2){}}
+ try{renderCart();}catch(err){}
+ const drawer=document.getElementById('cartDrawer');if(drawer)drawer.classList.add('hidden');
+ document.querySelectorAll('.drawer.open,.overlay.show').forEach(el=>el.classList.remove('open','show'));
+ toast('تم تجهيز طلبك، أكملي الإرسال في واتساب لتأكيد الطلب');}
+function setupCheckout(){
+ const form=document.getElementById('checkoutForm');
+ if(!form||form.dataset.tnWa)return;form.dataset.tnWa='1';
+ form.onsubmit=sendWhatsAppOrder;
+ const wa=document.getElementById('waOrder');
+ if(wa){wa.onclick=sendWhatsAppOrder;wa.style.display='none';}
+ const submit=form.querySelector('button[type="submit"],input[type="submit"],button.btn,button');
+ if(submit&&submit!==wa){
+  submit.classList.add('tn-wa-order');
+  submit.innerHTML=icon('message')+'إرسال الطلب عبر واتساب';
+  if(!document.getElementById('tnWaNote')){
+   const note=document.createElement('div');note.id='tnWaNote';note.className='tn-wa-note';
+   note.innerHTML=icon('message')+'<span>عند الضغط على الزر سيُفتح واتساب برسالة جاهزة فيها منتجاتك وبياناتك، اضغطي إرسال لتأكيد الطلب. تسجيل الدخول بجوجل اختياري لحفظ بياناتك لطلبات أسرع.</span>';
+   submit.parentNode.insertBefore(note,submit);}}
+ try{const saved=JSON.parse(localStorage.getItem('tn_customer_details')||'null');
+  if(saved){[['cName','name'],['cPhone','phone'],['cGov','gov'],['cCity','city'],['cAddress','address']].forEach(pair=>{
+   const el=document.getElementById(pair[0]);if(el&&!el.value&&saved[pair[1]])el.value=saved[pair[1]];});
+   try{renderCart();}catch(e){}}}catch(e){}
+}
+function setupAll(){setupStats();setupCheckout();loadStats(false);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(setupAll,160));
+else setTimeout(setupAll,160);
+setInterval(()=>{setupStats();setupCheckout();loadStats(false);},2500);
+setInterval(()=>loadStats(true),90000);
+})();
