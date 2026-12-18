@@ -633,8 +633,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* v27 hero cache sync + service worker auto update */
 (function(){async function syncHero(){try{if(!db)return;const s=await db.collection('settings').doc('site').get();const d=s.exists?s.data():null;const img=document.getElementById('heroImg')||document.querySelector('.hero-img img');if(d&&d.heroImage){const u=driveUrl(d.heroImage);try{localStorage.setItem('tn_hero',u)}catch(e){}if(img&&img.src!==u)img.src=u}else{try{localStorage.removeItem('tn_hero')}catch(e){}}}catch(e){}}
-setTimeout(syncHero,800);setInterval(syncHero,60000);
-if('serviceWorker' in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||refreshing)return;refreshing=true;location.reload()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),60000)}).catch(()=>{})})}})();
+setTimeout(syncHero,800);
+if('serviceWorker' in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||refreshing)return;refreshing=true;try{if(sessionStorage.getItem('tn_sw_reload'))return;sessionStorage.setItem('tn_sw_reload','1')}catch(e){}location.reload()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update();}).catch(()=>{})})}})();
 
 /* v32 visible admin link + sign-in gate + professional dashboard */
 (function(){function goAdmin(e){if(e)e.preventDefault();const a=document.getElementById('admin');if(a){a.classList.remove('hidden');a.style.display='';a.scrollIntoView({behavior:'smooth'})}history.replaceState(null,'','#admin');gate()}
@@ -649,7 +649,7 @@ function init(){link(document.querySelector('.mainnav'),'لوحة التحكم')
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1200)})();
 
 /* v33 admin section always visible, content admin-only */
-(function(){function enforce(){const a=document.getElementById('admin');if(!a)return;a.classList.remove('hidden');a.style.display='';const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);a.querySelectorAll('.admin-grid,#heroManager,.admin-stats,.admin-search').forEach(el=>{el.style.display=ok?'':'none'})}setInterval(enforce,700);enforce();if(auth)auth.onAuthStateChanged(()=>setTimeout(enforce,200))})();
+(function(){function enforce(){const a=document.getElementById('admin');if(!a)return;a.classList.remove('hidden');a.style.display='';const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);a.querySelectorAll('.admin-grid,#heroManager,.admin-stats,.admin-search').forEach(el=>{el.style.display=ok?'':'none'})}enforce();if(auth)auth.onAuthStateChanged(()=>setTimeout(enforce,200))})();
 
 /* v34 easy professional product add/edit: live preview + discount + clear */
 (function(){function build(){const admin=document.getElementById('admin');if(!admin||document.getElementById('prodPreview'))return;const forms=[...admin.querySelectorAll('form')];const form=forms.find(f=>f.textContent.includes('حفظ المنتج'))||forms[0];if(!form)return;form.classList.add('prod-form');
@@ -666,4 +666,4 @@ setInterval(upd,1500);upd()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();setTimeout(build,1200)})();
 
 /* v36 dashboard hidden unless admin signed in */
-(function(){function apply(){const a=document.getElementById('admin');if(!a)return;const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);a.style.display=ok?'':'none';a.classList.toggle('hidden',!ok);const g=document.getElementById('adminGate');if(g)g.style.display=ok?'':'none';document.querySelectorAll('.admin-nav-link').forEach(l=>{l.style.display=ok?'':'none'})}setInterval(apply,500);apply();if(auth)auth.onAuthStateChanged(()=>setTimeout(apply,200))})();
+(function(){function apply(){const a=document.getElementById('admin');if(!a)return;const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);a.style.display=ok?'':'none';a.classList.toggle('hidden',!ok);const g=document.getElementById('adminGate');if(g)g.style.display=ok?'':'none';document.querySelectorAll('.admin-nav-link').forEach(l=>{l.style.display=ok?'':'none'})}apply();if(auth)auth.onAuthStateChanged(()=>setTimeout(apply,200))})();
