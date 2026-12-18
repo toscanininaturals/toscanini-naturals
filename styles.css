@@ -325,3 +325,32 @@ html[dir=rtl] .lang-btn{font-family:inherit}
 
 .hero-points span,.hero-points b{color:#f7f1e3!important}.hero-points svg{color:#f7f1e3!important}
 
+
+/* v22 dusty blue beige navy buttons, no burgundy, phone header fit */
+:root{--navy:#132c4a;--navy2:#0d2440;--rose:#132c4a;--pink:#aebfca;--gold:#132c4a;--cream:#f7f1e3;--beige:#f3ead9}
+body{background:linear-gradient(180deg,#9fb4c0 0%,#aebfca 42%,#bccdd6 100%)!important}
+.topbar{background:#0d2440!important;color:#f7f1e3!important}
+.header{background:#f3ead9!important;border-bottom:3px solid #132c4a!important}
+.mainnav a{color:#132c4a!important}.mainnav a:hover{color:#5f7f92!important}
+.hero{background:linear-gradient(120deg,#8fa9b8 0%,#aebfca 42%,#d9c8a9 82%,#f3ead9 100%)!important}
+.hero h1{color:#132c4a!important;text-shadow:none!important}.hero p{color:#24384d!important}.hero-points span,.hero-points b,.hero-points svg{color:#132c4a!important}
+.hero .eyebrow,.eyebrow{background:#132c4a!important;color:#f7f1e3!important}
+.btn,.cta,.add-btn,.hero .btn,.lang-btn{background:#132c4a!important;color:#fff!important;border-color:#132c4a!important;box-shadow:0 14px 30px rgba(13,36,64,.32)!important}
+.btn:hover,.cta:hover,.add-btn:hover,.lang-btn:hover{background:#0d2440!important}
+.trust{background:#f7f1e3!important;border:1px solid rgba(19,44,74,.25)!important}.trust b{color:#132c4a!important}.trust small{color:#5f7f92!important}
+.cat .circle{border-color:rgba(19,44,74,.35)!important;background:#f7f1e3!important}.cat:hover .circle{border-color:#132c4a!important}.cat span{color:#132c4a!important}
+.section-title,.cats h2,#products h2,.about h2,.sec-head h2{color:#132c4a!important}
+.filter.active,.chip.active{background:#132c4a!important;color:#fff!important;border-color:#132c4a!important}.filter,.chip{background:#f7f1e3!important;color:#132c4a!important;border-color:rgba(19,44,74,.4)!important}
+.product{background:#f7f1e3!important;border:1px solid rgba(19,44,74,.18)!important;box-shadow:0 18px 40px rgba(13,36,64,.16)!important}.product h3{color:#132c4a!important}.price{color:#132c4a!important}.badge,.offer-badge,.discount-badge{background:#132c4a!important;color:#fff!important}.pcat{color:#5f7f92!important}
+.offers{background:linear-gradient(120deg,#0d2440,#132c4a 60%,#5f7f92 135%)!important}.offers h2{color:#fff!important}.offers p{color:#e8eef2!important}.offers .cta,.offers .btn{background:#f3ead9!important;color:#132c4a!important}
+.about{background:#f7f1e3!important;border:1px solid rgba(19,44,74,.2)!important;color:#24384d!important}
+footer{background:#0d2440!important;color:#f7f1e3!important}footer h3,footer p,footer small{color:#f7f1e3!important}footer a{color:#fff!important;border-color:rgba(247,241,227,.5)!important;background:rgba(174,191,202,.18)!important}
+.bottomnav{background:#f7f1e3!important;border-top:2px solid rgba(19,44,74,.3)!important}.bottomnav a{color:#5f7f92!important}.bottomnav a.active{color:#132c4a!important}
+.cart-count,.count-badge{background:#132c4a!important;color:#fff!important}
+.icon-btn,.iconbtn{color:#132c4a!important;border-color:rgba(19,44,74,.35)!important;background:#fffaf0!important}
+.toast{background:linear-gradient(135deg,#132c4a,#5f7f92)!important}
+input:focus,select:focus,textarea:focus{border-color:#132c4a!important;box-shadow:0 0 0 4px rgba(174,191,202,.45)!important}
+.lang-btn{position:relative;z-index:5;flex:0 0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.head-actions{flex-wrap:nowrap!important;align-items:center}
+@media(max-width:900px){.header{padding:6px 10px!important;gap:6px!important}.brand{height:60px!important;min-width:0}.brand .logo{width:112px!important;height:88px!important}.head-actions{gap:6px!important}.icon-btn,.iconbtn{width:38px!important;height:38px!important;min-width:38px}.lang-btn{min-width:46px!important;height:38px!important;padding:0 9px!important;font-size:13px!important}#menuBtn{width:38px!important;height:38px!important;min-width:38px}}
+@media(max-width:380px){.brand .logo{width:96px!important}.lang-btn{min-width:42px!important;padding:0 7px!important}}
