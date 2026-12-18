@@ -457,3 +457,7 @@ html{scroll-behavior:auto!important}body{background-attachment:scroll!important}
 .product,.cat .circle,.hero .cta,.hero .btn{transition:transform .18s ease,box-shadow .18s ease!important}
 img{transform:translateZ(0)}
 @media(max-width:900px){.header,.trust,.bottomnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(243,234,217,.97)!important}}
+
+/* v38 dashboard link side menu only, admin only */
+.mainnav .admin-nav-link,footer .admin-nav-link,.bottomnav .admin-nav-link{display:none!important}
+.side-menu .admin-nav-link{background:#132c4a!important;color:#f7f1e3!important;border:0!important;font-weight:900;text-align:center}
