@@ -68,3 +68,124 @@ if(location.hash==='#admin'&&!isAdmin())toast('لوحة التحكم للأدم�
 document.addEventListener('DOMContentLoaded',init);
 
 ADMINS.push('toscanininaturals@gmail.com');
+
+/* v8 professional SVG icons (no emoji), fly-to-cart, professional toast */
+(function(){
+const P={
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>',
+cart:'<path d="M3 4h2l2.5 11h10.6L20.5 8H7"/><circle cx="9.5" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/>',
+bag:'<path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+leaf:'<path d="M5 19C5 10.5 11 4.5 20 4c.5 9-4.5 15-13 15"/><path d="M5 19c2.8-5.8 6.8-9.3 11-11"/>',
+shield:'<path d="M12 3l7 2.8V11c0 4.9-3 8.3-7 10-4-1.7-7-5.1-7-10V5.8L12 3Z"/><path d="m9 11.8 2.1 2.1 4-4.2"/>',
+sparkles:'<path d="M11 4l1.6 4.9L17.5 10.5l-4.9 1.6L11 17l-1.6-4.9L4.5 10.5l4.9-1.6L11 4Z"/><path d="M18.6 15.2l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3Z"/>',
+star:'<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.8Z"/>',
+truck:'<path d="M3 7h11v9H3zM14 10h3.6L21 13.4V16h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+message:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20.5l1.6-4.2A8.5 8.5 0 1 1 21 11.5Z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor" stroke="none"/>',
+heart:'<path d="M12 20.5S4 15.6 4 9.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6Z"/>',
+home:'<path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/>',
+phone:'<path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/>',
+camera:'<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>',
+pencil:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z"/><path d="m14.5 6.5 3 3"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="m4.5 12.5 5 5L19.5 7"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+pin:'<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/>',
+tag:'<path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1.6"/>',
+package:'<path d="M12 3 20 7v10l-8 4-8-4V7l8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+flower:'<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6C10 7 10.5 4 12 3c1.5 1 2 4 0 6.6ZM14.4 12c2.6-2 5.6-1.5 6.6 0-1 1.5-4 2-6.6 0ZM12 14.4c2 2.6 1.5 5.6 0 6.6-1.5-1-2-4 0-6.6ZM9.6 12C7 14 4 13.5 3 12c1-1.5 4-2 6.6 0Z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/>',
+droplet:'<path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/>',
+card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+alert:'<path d="M12 4 21 20H3L12 4Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".9" fill="currentColor" stroke="none"/>'
+};
+const MAP={'☰':'menu','⌕':'search','🔍':'search','🔎':'search','🛒':'cart','🛍':'bag','🌿':'leaf','🍃':'leaf','🌱':'leaf','🛡':'shield','✨':'sparkles','⭐':'star','🌟':'star','🚚':'truck','💬':'message','🗨':'message','♡':'heart','♥':'heart','❤':'heart','🤍':'heart','💗':'heart','💖':'heart','🏠':'home','⌂':'home','👤':'user','👩':'user','👨':'user','🧕':'user','📞':'phone','☎':'phone','📱':'phone','📷':'camera','📸':'camera','✏':'pencil','🖊':'pencil','🗑':'trash','➕':'plus','✅':'check','✔':'check','✓':'check','🎉':'check','❌':'x','✖':'x','🔒':'lock','🔐':'lock','✉':'mail','📧':'mail','📍':'pin','🏷':'tag','📦':'package','🎁':'package','🕐':'clock','⏰':'clock','🌸':'flower','🌺':'flower','🌷':'flower','☀':'sun','💧':'droplet','💳':'card','💵':'card','💰':'card','👁':'eye','⚠':'alert','🔥':'sparkles','👑':'sparkles','💄':'sparkles','🧴':'droplet','💇':'sparkles','🛁':'droplet'};
+const keys=Object.keys(MAP).sort((a,b)=>b.length-a.length);
+const pat=keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+const reTest=new RegExp('(?:'+pat+')');
+const reSplit=new RegExp('((?:'+pat+')\\uFE0F?)','g');
+function svg(n){return '<svg class="tn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(P[n]||P.sparkles)+'</svg>';}
+window.tnSvg=svg;
+let busy=false;
+function replaceIcons(){
+ if(busy||!document.body)return;busy=true;
+ try{
+  document.querySelectorAll('[placeholder]').forEach(el=>{if(reTest.test(el.placeholder))el.placeholder=el.placeholder.replace(reSplit,'').trim();});
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
+   if(!n.nodeValue||!reTest.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+   const p=n.parentElement;
+   if(!p||p.closest('script,style,textarea,input,select,option,.tn-icon'))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+   const parts=n.nodeValue.split(reSplit);if(parts.length<2||!n.parentNode)return;
+   const frag=document.createDocumentFragment();
+   parts.forEach(part=>{
+    const key=part.replace(/\uFE0F/g,'');
+    if(MAP[key]){const s=document.createElement('span');s.innerHTML=svg(MAP[key]);frag.appendChild(s.firstChild);}
+    else if(part)frag.appendChild(document.createTextNode(part.replace(/\uFE0F/g,'')));
+   });
+   n.parentNode.replaceChild(frag,n);
+  });
+ }finally{busy=false;}
+}
+replaceIcons();
+setTimeout(replaceIcons,400);setTimeout(replaceIcons,1400);
+let timer=null;
+new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(replaceIcons,70);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* Professional toast with SVG check */
+const oldToast=window.toast;
+window.toast=function(m){
+ const t=document.getElementById('toast')||document.querySelector('.toast');
+ if(!t){if(oldToast)oldToast(m);return;}
+ const clean=String(m||'').replace(reSplit,'').replace(/^\s+/,'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ t.innerHTML='<span class="tn-toast-icon">'+svg('check')+'</span><span>'+clean+'</span>';
+ t.classList.remove('hidden');
+ t.style.animation='none';void t.offsetWidth;t.style.animation='';
+ clearTimeout(window.__tnToastTimer);
+ window.__tnToastTimer=setTimeout(()=>t.classList.add('hidden'),3400);
+};
+/* Fly product image to cart + cart bounce */
+function cartEl(){return document.getElementById('cartBtn')||document.querySelector('.header [aria-label="السلة"]')||document.querySelector('[onclick*="openCart"]');}
+function bounceCart(){
+ const c=cartEl();if(!c)return;
+ c.classList.remove('tn-cart-bounce');void c.offsetWidth;c.classList.add('tn-cart-bounce');
+ const badge=document.getElementById('cartCount')||c.querySelector('span');
+ if(badge){badge.classList.remove('tn-badge-pulse');void badge.offsetWidth;badge.classList.add('tn-badge-pulse');}
+ setTimeout(()=>{c.classList.remove('tn-cart-bounce');if(badge)badge.classList.remove('tn-badge-pulse');},650);
+}
+function flyToCart(btn){
+ const cart=cartEl();
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){bounceCart();return;}
+ const scope=btn.closest('article,.product,.drawer-box,.modal-box')||btn.parentElement;
+ let img=scope?scope.querySelector('img'):null;
+ if(!img||img.closest('.brand'))img=document.querySelector('.pimg img,.product img');
+ if(!img||!cart){bounceCart();return;}
+ const r=img.getBoundingClientRect(),c=cart.getBoundingClientRect();
+ if(r.width<12||r.bottom<0||r.top>innerHeight){bounceCart();return;}
+ const clone=img.cloneNode(true);
+ clone.className='tn-fly';clone.removeAttribute('id');clone.alt='';
+ clone.style.left=r.left+'px';clone.style.top=r.top+'px';
+ clone.style.width=r.width+'px';clone.style.height=r.height+'px';clone.style.margin='0';
+ document.body.appendChild(clone);
+ const dx=(c.left+c.width/2)-(r.left+r.width/2);
+ const dy=(c.top+c.height/2)-(r.top+r.height/2);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  clone.style.transition='transform .8s cubic-bezier(.22,.9,.28,1),opacity .8s ease,border-radius .8s ease';
+  clone.style.transform='translate('+dx+'px,'+dy+'px) scale(.06) rotate(10deg)';
+  clone.style.opacity='.2';clone.style.borderRadius='50%';
+ }));
+ setTimeout(()=>{clone.remove();bounceCart();},840);
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest?e.target.closest('button'):null;if(!btn)return;
+ const oc=btn.getAttribute('onclick')||'';
+ if(/addCart|addToCart/.test(oc)||/أضف إلى السلة|أضيفي إلى السلة|Add to cart/i.test(btn.textContent))flyToCart(btn);
+},true);
+})();
