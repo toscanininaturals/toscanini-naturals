@@ -273,3 +273,9 @@ main>.offers{order:5;width:calc(100% - 40px)}
 main>.about{order:6;width:calc(100% - 40px);margin-inline:auto}
 main>#admin{order:7;width:calc(100% - 40px)}
 @media(max-width:900px){main>.hero,main>.offers,main>.about,main>#admin{width:calc(100% - 24px)}}
+
+/* v16.2 image fit + header logo */
+.brand{height:88px!important}.brand .logo{height:118px!important;width:176px!important}
+.pimg{aspect-ratio:4/3!important;background:#fff!important}.pimg img{object-fit:contain!important;padding:6px;background:#fff}
+@media(max-width:900px){.brand{height:70px!important}.brand .logo{height:100px!important;width:150px!important}}
+@media(max-width:480px){.brand .logo{width:132px!important;height:92px!important}}
