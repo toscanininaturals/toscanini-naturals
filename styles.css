@@ -447,3 +447,13 @@ footer .admin-nav-link{display:inline-block;margin:8px;background:rgba(174,191,2
 
 .footer-delivery{margin:18px auto 0;max-width:760px;background:rgba(174,191,202,.18);border:1px solid rgba(247,241,227,.35);border-radius:999px;padding:11px 20px;color:#f7f1e3!important;font-weight:800;line-height:1.8}
 .topbar{display:none!important}
+
+/* v37 anti-flicker stability */
+html{scroll-behavior:auto!important}body{background-attachment:scroll!important}
+.header,.trust,.bottomnav{backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+.hero-points span,.drawer-box,.modal-box,.search-panel,.side-menu{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fade-up,.reveal,.hero,.product,.cat,.trust,.offers,.about{animation:none!important}
+.wa-float{animation:none!important}
+.product,.cat .circle,.hero .cta,.hero .btn{transition:transform .18s ease,box-shadow .18s ease!important}
+img{transform:translateZ(0)}
+@media(max-width:900px){.header,.trust,.bottomnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(243,234,217,.97)!important}}
