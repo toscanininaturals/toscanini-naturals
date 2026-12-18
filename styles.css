@@ -444,3 +444,6 @@ footer .admin-nav-link{display:inline-block;margin:8px;background:rgba(174,191,2
 .prod-form input[type=file]{background:#f3ead9!important;border:1.5px dashed #5f7f92!important;padding:16px!important;cursor:pointer}
 .prod-form input[type=checkbox]{width:22px;height:22px;accent-color:#132c4a}
 @media(max-width:900px){.prod-editor{grid-template-columns:1fr}.prod-preview{max-width:340px;margin:auto;width:100%;box-sizing:border-box}.prod-form{grid-template-columns:1fr;padding:16px}}
+
+.footer-delivery{margin:18px auto 0;max-width:760px;background:rgba(174,191,202,.18);border:1px solid rgba(247,241,227,.35);border-radius:999px;padding:11px 20px;color:#f7f1e3!important;font-weight:800;line-height:1.8}
+.topbar{display:none!important}
