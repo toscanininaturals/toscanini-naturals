@@ -3,7 +3,7 @@ const SERUM='0187a0f77e6cc14d9abf876fe10885ce559f9787de48f2095cf3b3068cbfea42.jp
 const SUN='d9467a9a45a4ec1d341c430ac1f7da79b37cc0830781345015660f1956411e32.jpg';
 const SHAMPOO='f05bf61407d957cbf4bd9f1014e8cb1cb778da55863adb8dd8f684a5abddd134.jpg';
 const SPLASH='92d73de7453b387347a9fdfb543577a7bf17b7e91d27701509cd9e67ce67ba77.jpg';
-const ADMINS=['kareememad12007925@gmail.com','drasmaashanan111@gmail.com'];
+const ADMINS=['toscanininaturals@gmail.com','drasmaashanan111@gmail.com','kareememad12007925@gmail.com'];
 const CATS={all:'الكل',hair:'عناية بالشعر',skin:'عناية بالبشرة',body:'عناية بالجسم',splash:'بادي سبلاش وعطور',offers:'العروض'};
 const DEFAULTS=[
 {id:'anti-frizz-serum',nameAr:'سيرم التساقط والهيشان',nameEn:'Anti-Frizz Hair Fall Serum',cat:'hair',price:180,oldPrice:0,img:SERUM,desc:'سيرم طبيعي للعناية بالشعر وتقليل الهيشان ودعم مظهر شعر صحي وناعم.',variants:[],offer:false,best:true},
@@ -635,3 +635,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){async function syncHero(){try{if(!db)return;const s=await db.collection('settings').doc('site').get();const d=s.exists?s.data():null;const img=document.getElementById('heroImg')||document.querySelector('.hero-img img');if(d&&d.heroImage){const u=driveUrl(d.heroImage);try{localStorage.setItem('tn_hero',u)}catch(e){}if(img&&img.src!==u)img.src=u}else{try{localStorage.removeItem('tn_hero')}catch(e){}}}catch(e){}}
 setTimeout(syncHero,800);setInterval(syncHero,60000);
 if('serviceWorker' in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||refreshing)return;refreshing=true;location.reload()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),60000)}).catch(()=>{})})}})();
+
+/* v32 visible admin link + sign-in gate + professional dashboard */
+(function(){function goAdmin(e){if(e)e.preventDefault();const a=document.getElementById('admin');if(a){a.classList.remove('hidden');a.style.display='';a.scrollIntoView({behavior:'smooth'})}history.replaceState(null,'','#admin');gate()}
+function link(parent,label){if(!parent||parent.querySelector('.admin-nav-link'))return;const a=document.createElement('a');a.href='#admin';a.className='admin-nav-link';a.textContent=label;a.onclick=goAdmin;parent.appendChild(a)}
+function gate(){const admin=document.getElementById('admin');if(!admin)return;let g=document.getElementById('adminGate');if(!g){g=document.createElement('div');g.id='adminGate';g.className='admin-gate';admin.prepend(g)}
+const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);
+if(ok){g.innerHTML='<div class="admin-gate-in"><b>لوحة تحكم توسكانيني</b><span>مسجلة الدخول كأدمن: '+em+'</span></div>';admin.classList.remove('hidden')}
+else if(em){g.innerHTML='<div class="admin-gate-in"><b>لوحة التحكم</b><span>الحساب الحالي ('+em+') ليس أدمن. سجلي الخروج ثم ادخلي بحساب المتجر.</span><button type="button" class="btn" id="adminSwitch">تسجيل الخروج وتبديل الحساب</button></div>';const b=document.getElementById('adminSwitch');if(b)b.onclick=async()=>{try{await auth.signOut()}catch(e){}signIn()}}
+else{g.innerHTML='<div class="admin-gate-in"><b>لوحة تحكم توسكانيني</b><span>سجلي الدخول بجوجل بحساب المتجر لفتح لوحة التحكم.</span><button type="button" class="btn" id="adminSignIn">تسجيل الدخول بجوجل</button></div>';const b=document.getElementById('adminSignIn');if(b)b.onclick=signIn}}
+async function signIn(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){const gb=document.getElementById('googleBtn');if(gb)gb.click();else toast('تعذر تسجيل الدخول: '+(e.message||e))}setTimeout(gate,600)}
+function init(){link(document.querySelector('.mainnav'),'لوحة التحكم');link(document.querySelector('.side-menu'),'لوحة التحكم');const f=document.querySelector('footer');link(f,'لوحة التحكم');gate();if(location.hash==='#admin')goAdmin();if(auth)auth.onAuthStateChanged(()=>setTimeout(gate,300))}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1200)})();
