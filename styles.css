@@ -396,3 +396,16 @@ html[dir=ltr] .hero .eyebrow{align-self:flex-start}
 .hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(168,191,202,.35),transparent 22%);pointer-events:none}
 html[dir=ltr] .hero-img::after{background:linear-gradient(270deg,rgba(168,191,202,.35),transparent 22%)}
 @media(max-width:900px){.hero{border-radius:26px!important}.hero-text{padding:26px 24px 34px!important}.hero-points span{padding:8px 13px}.hero .cta,.hero .btn{padding:14px 38px!important}}
+
+/* v30 menu identity dusty blue beige navy, no pink burgundy */
+.side-menu,.drawer-box,.modal-box,.search-panel{background:linear-gradient(180deg,rgba(247,241,227,.96),rgba(220,232,237,.96))!important;border:1px solid rgba(255,255,255,.8)!important;color:#132c4a!important}
+.side-menu h2,.side-menu h3,.drawer-box h2,.drawer-box h3,.modal-box h2,.modal-box h3{color:#132c4a!important}
+.side-menu a,.side-menu button,.menu-link,.drawer-box a{color:#132c4a!important;background:rgba(255,255,255,.55)!important;border:1px solid rgba(168,191,202,.65)!important;border-radius:14px}
+.side-menu a:hover,.side-menu button:hover,.menu-link:hover{background:#aebfca!important;color:#0d2440!important}
+.side-menu svg,.drawer-box svg{color:#132c4a!important}
+.mainnav a,.navbtn{color:#132c4a!important;background:transparent!important}.mainnav a:hover,.navbtn:hover{color:#5f7f92!important;background:rgba(174,191,202,.35)!important;border-radius:999px}
+.bottomnav{background:rgba(243,234,217,.92)!important;border-top:1px solid rgba(168,191,202,.8)!important}.bottomnav a{color:#5f7f92!important}.bottomnav a.active{color:#132c4a!important}
+#menuBtn,.iconbtn,.icon-btn{color:#132c4a!important;background:rgba(255,255,255,.65)!important;border:1px solid rgba(168,191,202,.8)!important}
+.drawer{background:rgba(13,36,64,.45)!important}
+.search-panel input{background:#fff!important;border:1px solid #aebfca!important;color:#132c4a!important}
+.chip,.filter{background:rgba(247,241,227,.85)!important;color:#132c4a!important;border-color:#aebfca!important}
