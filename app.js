@@ -56,3 +56,5 @@ $('productForm').onsubmit=async e=>{e.preventDefault();if(!isAdmin())return toas
 $('seedBtn').onclick=async()=>{if(!isAdmin())return;for(const p of DEFAULTS){const{id,...data}=p;await db.collection('products').doc(id).set(data,{merge:true})}toast('تم نشر المنتجات الافتراضية');loadProducts()};
 if(location.hash==='#admin'&&!isAdmin())toast('لوحة التحكم للأدمن فقط، سجلي دخولك بجوجل أولاً');}
 document.addEventListener('DOMContentLoaded',init);
+
+ADMINS.push('toscanininaturals@gmail.com');
