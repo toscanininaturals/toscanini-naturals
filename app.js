@@ -647,3 +647,6 @@ else{g.innerHTML='<div class="admin-gate-in"><b>لوحة تحكم توسكاني
 async function signIn(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){const gb=document.getElementById('googleBtn');if(gb)gb.click();else toast('تعذر تسجيل الدخول: '+(e.message||e))}setTimeout(gate,600)}
 function init(){link(document.querySelector('.mainnav'),'لوحة التحكم');link(document.querySelector('.side-menu'),'لوحة التحكم');const f=document.querySelector('footer');link(f,'لوحة التحكم');gate();if(location.hash==='#admin')goAdmin();if(auth)auth.onAuthStateChanged(()=>setTimeout(gate,300))}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1200)})();
+
+/* v33 admin section always visible, content admin-only */
+(function(){function enforce(){const a=document.getElementById('admin');if(!a)return;a.classList.remove('hidden');a.style.display='';const em=user&&user.email?user.email.toLowerCase():'';const ok=em&&ADMINS.includes(em);a.querySelectorAll('.admin-grid,#heroManager,.admin-stats,.admin-search').forEach(el=>{el.style.display=ok?'':'none'})}setInterval(enforce,700);enforce();if(auth)auth.onAuthStateChanged(()=>setTimeout(enforce,200))})();
