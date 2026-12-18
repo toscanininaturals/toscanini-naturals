@@ -531,3 +531,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else setTimeout(enhance,300);
 let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(enhance,120);}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* v12.1 offer toggle by product name matching */
+(function(){
+function enhanceAdmin2(){
+ const box=document.getElementById('adminProducts');if(!box)return;
+ Array.prototype.forEach.call(box.children,row=>{
+  if(row.querySelector('.tn-offer-toggle'))return;
+  const btns=row.querySelectorAll('button');
+  let edit=null;btns.forEach(b=>{if(b.textContent.trim()==='تعديل')edit=b;});
+  if(!edit)return;
+  const prod=(typeof products!=='undefined'?products:[]).find(p=>row.textContent.includes(p.nameEn)||row.textContent.includes(p.nameAr));
+  if(!prod)return;const on=!!prod.offer;
+  const btn=document.createElement('button');btn.type='button';
+  btn.className='tn-offer-toggle'+(on?'':' off');
+  btn.textContent=on?'في العروض: إيقاف':'تفعيل في العروض';
+  btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+   try{await db.collection('products').doc(prod.id).update({offer:!on});
+    toast(!on?'تم تفعيل المنتج في العروض':'تم إيقاف المنتج من العروض');
+    try{if(typeof loadProducts==='function')await loadProducts();}catch(e){}
+    try{if(typeof renderAdminProducts==='function')renderAdminProducts();}catch(e){}
+    try{render();}catch(e){}
+   }catch(e){toast('تعذّر تحديث العرض، تأكدي من تسجيل الدخول كأدمن');btn.disabled=false;btn.textContent=on?'في العروض: إيقاف':'تفعيل في العروض';}});
+  edit.parentNode.insertBefore(btn,edit);});}
+setInterval(enhanceAdmin2,1500);setTimeout(enhanceAdmin2,600);
+})();
