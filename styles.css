@@ -279,3 +279,32 @@ main>#admin{order:7;width:calc(100% - 40px)}
 .pimg{aspect-ratio:4/3!important;background:#fff!important}.pimg img{object-fit:contain!important;padding:6px;background:#fff}
 @media(max-width:900px){.brand{height:70px!important}.brand .logo{height:100px!important;width:150px!important}}
 @media(max-width:480px){.brand .logo{width:132px!important;height:92px!important}}
+
+/* v18 exact colors teal #2E7977 burgundy #511F27 */
+:root{--navy:#2E7977;--navy2:#256664;--rose:#511F27;--pink:#511F27;--gold:#2E7977;--cream:#f7f1e3;--beige:#f3ead9}
+body{background:linear-gradient(180deg,#e3efee 0%,#d5e7e5 42%,#c9dfdd 100%)!important}
+.topbar{background:#511F27!important;color:#f7f1e3!important}
+.header{background:#f7f1e3!important;border-bottom:3px solid #2E7977!important}
+.mainnav a{color:#511F27!important}.mainnav a:hover{color:#2E7977!important}
+.hero{background:linear-gradient(120deg,#2E7977 0%,#3d8b89 42%,#d9c8a9 82%,#f3ead9 100%)!important}
+.hero h1{color:#fff!important;text-shadow:0 2px 18px rgba(81,31,39,.35)}
+.hero p,.hero .hero-points span{color:#f7f1e3!important}
+.hero .eyebrow,.eyebrow{background:#511F27!important;color:#fff!important}
+.btn,.cta,.add-btn,.hero .btn{background:#511F27!important;color:#fff!important;box-shadow:0 14px 30px rgba(81,31,39,.35)!important}
+.btn:hover,.cta:hover,.add-btn:hover{background:#2E7977!important}
+.trust{background:#f7f1e3!important;border:1px solid rgba(46,121,119,.35)!important}.trust b{color:#511F27!important}.trust small{color:#2E7977!important}
+.cat .circle{border-color:rgba(46,121,119,.55)!important;background:#f7f1e3!important}.cat:hover .circle{border-color:#511F27!important}.cat span{color:#511F27!important}
+.section-title,.cats h2,#products h2,.about h2{color:#511F27!important}
+.filter.active,.chip.active{background:#511F27!important;color:#fff!important;border-color:#511F27!important}
+.filter,.chip{background:#f7f1e3!important;color:#2E7977!important;border-color:rgba(46,121,119,.5)!important}
+.product{background:#f7f1e3!important;border:1px solid rgba(46,121,119,.28)!important;box-shadow:0 18px 40px rgba(46,121,119,.16)!important}
+.product h3{color:#511F27!important}.price{color:#511F27!important}.badge,.offer-badge,.discount-badge{background:#511F27!important;color:#fff!important}
+.offers{background:linear-gradient(120deg,#511F27 0%,#511F27 55%,#2E7977 130%)!important}
+.offers .cta,.offers .btn{background:#f7f1e3!important;color:#511F27!important}
+.about{background:#f7f1e3!important;border:1px solid rgba(46,121,119,.3)!important}
+footer{background:#2E7977!important;color:#f7f1e3!important}footer h3,footer p,footer small{color:#f7f1e3!important}footer a{color:#fff!important;border-color:rgba(247,241,227,.55)!important;background:rgba(81,31,39,.28)!important}
+.bottomnav{background:#f7f1e3!important;border-top:2px solid rgba(46,121,119,.4)!important}.bottomnav a{color:#2E7977!important}.bottomnav a.active{color:#511F27!important}
+.cart-count,.count-badge{background:#511F27!important;color:#fff!important}
+.icon-btn{color:#511F27!important;border-color:rgba(46,121,119,.45)!important;background:#fffaf0!important}
+.toast{background:linear-gradient(135deg,#2E7977,#511F27)!important}
+input:focus,select:focus,textarea:focus{border-color:#2E7977!important;box-shadow:0 0 0 4px rgba(46,121,119,.18)!important}
