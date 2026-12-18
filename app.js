@@ -556,3 +556,34 @@ function enhanceAdmin2(){
   edit.parentNode.insertBefore(btn,edit);});}
 setInterval(enhanceAdmin2,1500);setTimeout(enhanceAdmin2,600);
 })();
+
+/* v13 professional delete confirmation (replaces native confirm) */
+(function(){
+document.addEventListener('click',e=>{
+ const btn=e.target.closest?e.target.closest('#adminProducts button'):null;
+ if(!btn||btn.textContent.trim()!=='حذف')return;
+ const row=btn.parentNode;
+ const prod=(typeof products!=='undefined'?products:[]).find(p=>row.textContent.includes(p.nameEn)||row.textContent.includes(p.nameAr));
+ if(!prod)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ const old=document.getElementById('tnDeleteModal');if(old)old.remove();
+ const modal=document.createElement('div');modal.id='tnDeleteModal';
+ modal.style.cssText='position:fixed;inset:0;z-index:300;background:rgba(11,30,58,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px';
+ modal.innerHTML='<div style="background:#fff;border-radius:24px;max-width:420px;width:100%;padding:28px;text-align:center;box-shadow:0 28px 70px rgba(11,30,58,.35);font-family:inherit">'
+ +'<h3 style="margin:0 0 10px;color:#10294d;font-size:22px">حذف المنتج؟</h3>'
+ +'<p style="color:#43536b;font-weight:700;line-height:1.8;margin:0 0 22px">سيتم حذف «'+prod.nameAr+'» نهائياً من المتجر. لا يمكن التراجع عن هذا الإجراء.</p>'
+ +'<div style="display:flex;gap:10px;justify-content:center">'
+ +'<button type="button" id="tnDeleteYes" style="background:linear-gradient(135deg,#e08bab,#c65d82);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-family:inherit;font-weight:900;cursor:pointer">نعم، احذفي</button>'
+ +'<button type="button" id="tnDeleteNo" style="background:#fdeef4;color:#10294d;border:1.5px solid #f4c6d7;border-radius:999px;padding:12px 28px;font-family:inherit;font-weight:900;cursor:pointer">إلغاء</button></div></div>';
+ document.body.appendChild(modal);
+ modal.addEventListener('click',ev=>{if(ev.target===modal)modal.remove();});
+ document.getElementById('tnDeleteNo').addEventListener('click',()=>modal.remove());
+ document.getElementById('tnDeleteYes').addEventListener('click',async ev=>{
+  ev.target.disabled=true;ev.target.textContent='جارٍ الحذف...';
+  try{await db.collection('products').doc(prod.id).delete();modal.remove();toast('تم حذف المنتج');
+   try{if(typeof loadProducts==='function')await loadProducts();}catch(err){}
+   try{if(typeof renderAdminProducts==='function')renderAdminProducts();}catch(err){}
+   try{render();}catch(err){}
+  }catch(err){modal.remove();toast('تعذّر حذف المنتج، تأكدي من تسجيل الدخول كأدمن');}});
+},true);
+})();
