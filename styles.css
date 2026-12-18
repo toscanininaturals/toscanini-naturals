@@ -37,3 +37,31 @@ html,body{overflow-x:hidden;max-width:100vw}img{max-width:100%}.hero,.section,.t
 
 /* Animation + guest checkout note v7 */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.hero-text,.section,.offers,.about{animation:fadeUp .7s ease both}.product{transition:transform .25s ease,box-shadow .25s ease}.product:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(16,41,77,.16)}.cat .circle{transition:transform .25s ease}.cat:hover .circle{transform:scale(1.06)}.wa-float{animation:floaty 2.6s ease-in-out infinite}.cta,.add,.filter{transition:all .2s ease}.side-box{animation:fadeUp .3s ease both}#checkoutForm h3::after{content:' — يمكنك الطلب كضيف بدون تسجيل دخول، وتسجيل جوجل اختياري مجاناً';font-size:13px;color:#c65d82;font-weight:800}
+
+/* v8 professional SVG icons, category labels, fly-to-cart, toast */
+.tn-icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;flex:0 0 auto;color:inherit}
+.iconbtn .tn-icon{width:23px;height:23px;color:var(--navy)}
+.iconbtn{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.hero-points .tn-icon,.trust .tn-icon{width:34px;height:34px;padding:7px;box-sizing:border-box;color:var(--rose);background:#fff;border:1px solid #f4c6d7;border-radius:50%;box-shadow:0 6px 16px rgba(198,93,130,.14)}
+.trust .tn-icon{margin-inline:auto}
+.wa-float{display:inline-flex;align-items:center;gap:8px}.wa-float .tn-icon{width:20px;height:20px}
+.fav .tn-icon{width:20px;height:20px;color:var(--rose)}.fav.active .tn-icon path{fill:currentColor}
+.bottomnav .tn-icon{width:22px;height:22px;color:var(--navy);display:block;margin:0 auto 2px}
+button .tn-icon,a .tn-icon{pointer-events:none}
+.cat-row{align-items:start}.cat{min-width:0;width:100%;padding:2px 0;overflow:visible}
+.cat .circle{width:112px;height:112px;max-width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%}
+.cat .circle img{width:100%;height:100%;object-fit:cover;display:block}
+.cat>span:not(.circle),.cat>b,.cat>small{display:flex;align-items:flex-start;justify-content:center;width:100%;max-width:100%;min-height:26px;padding-inline:2px;text-align:center;white-space:normal;overflow-wrap:break-word;line-height:1.35;font-size:15px}
+@media(max-width:800px){.cat-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cat{gap:6px}.cat .circle{width:min(16vw,72px);height:min(16vw,72px)}.cat>span:not(.circle),.cat>b,.cat>small{min-height:40px;font-size:11.5px;line-height:1.3;padding-inline:1px}.hero-points .tn-icon{width:30px;height:30px;padding:6px}.trust .tn-icon{width:32px;height:32px}}
+@media(max-width:380px){.cat-row{gap:4px}.cat>span:not(.circle),.cat>b,.cat>small{font-size:11px;min-height:38px}}
+.tn-fly{position:fixed;z-index:220;pointer-events:none;border-radius:20px;object-fit:cover;box-shadow:0 18px 40px rgba(16,41,77,.35);border:3px solid #fff;will-change:transform,opacity}
+@keyframes tnCartBounce{0%{transform:scale(1)}35%{transform:scale(1.22) rotate(-5deg)}65%{transform:scale(.94)}100%{transform:scale(1)}}
+.tn-cart-bounce{animation:tnCartBounce .55s ease}
+@keyframes tnBadgePulse{0%{transform:scale(1)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
+.tn-badge-pulse{animation:tnBadgePulse .55s ease}
+.toast{display:flex;align-items:center;gap:10px;bottom:96px;max-width:min(440px,calc(100vw - 32px));padding:12px 18px 12px 14px;background:linear-gradient(135deg,var(--navy2),var(--navy));border:1px solid rgba(244,198,215,.65);border-radius:18px;box-shadow:0 18px 44px rgba(11,30,58,.35);font-size:14px;line-height:1.5;text-align:start}
+.toast:not(.hidden){animation:tnToastIn .38s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes tnToastIn{from{opacity:0;transform:translate(-50%,18px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.tn-toast-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#22a75a;color:#fff;box-shadow:0 6px 16px rgba(34,167,90,.4)}
+.tn-toast-icon .tn-icon{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.tn-fly{display:none}.toast:not(.hidden),.tn-cart-bounce,.tn-badge-pulse{animation:none}}
