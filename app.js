@@ -490,3 +490,44 @@ else setTimeout(setupAll,160);
 setInterval(()=>{setupStats();setupCheckout();loadStats(false);},2500);
 setInterval(()=>loadStats(true),90000);
 })();
+
+/* v12 discount % badge + admin quick offer toggle */
+(function(){
+function nums(text){const latin=String(text||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const m=latin.match(/([0-9]+(?:\.[0-9]+)?)\s*جنيه/g)||[];
+ return m.map(x=>parseFloat(x));}
+function enhanceCards(){
+ document.querySelectorAll('article.product,article').forEach(card=>{
+  if(card.querySelector('.tn-discount'))return;
+  const p=nums(card.textContent);
+  if(p.length>=2&&p[1]>p[0]&&p[0]>0){
+   const pct=Math.round((1-p[0]/p[1])*100);
+   if(pct>0){const b=document.createElement('span');b.className='tn-discount';
+    b.textContent='خصم '+pct.toLocaleString('ar-EG')+'٪';card.appendChild(b);}}});}
+function enhanceAdmin(){
+ const box=document.getElementById('adminProducts');if(!box)return;
+ Array.prototype.forEach.call(box.children,row=>{
+  if(row.querySelector('.tn-offer-toggle'))return;
+  const edit=row.querySelector('button[onclick*="editProduct"]');
+  if(!edit)return;
+  const m=(edit.getAttribute('onclick')||'').match(/editProduct\('([^']+)'\)/);
+  if(!m)return;const id=m[1];
+  const prod=(typeof products!=='undefined'?products:[]).find(x=>x.id===id);
+  const on=!!(prod&&prod.offer);
+  const btn=document.createElement('button');btn.type='button';
+  btn.className='tn-offer-toggle'+(on?'':' off');
+  btn.textContent=on?'في العروض: إيقاف':'تفعيل في العروض';
+  btn.addEventListener('click',async()=>{
+   btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+   try{await db.collection('products').doc(id).update({offer:!on});
+    toast(!on?'تم تفعيل المنتج في العروض':'تم إيقاف المنتج من العروض');
+    try{if(typeof loadAdminData==='function')await loadAdminData();}catch(e){}
+    try{if(typeof loadProducts==='function')await loadProducts();}catch(e){}
+    try{render();}catch(e){}
+   }catch(e){toast('تعذّر تحديث العرض، تأكدي من تسجيل الدخول كأدمن');btn.disabled=false;btn.textContent=on?'في العروض: إيقاف':'تفعيل في العروض';}});
+  edit.parentNode.insertBefore(btn,edit);});}
+function enhance(){enhanceCards();enhanceAdmin();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(enhance,300));
+else setTimeout(enhance,300);
+let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(enhance,120);}).observe(document.body,{childList:true,subtree:true});
+})();
