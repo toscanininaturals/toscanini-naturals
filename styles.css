@@ -377,3 +377,8 @@ input,select,textarea{background:rgba(255,255,255,.78)!important;border:1px soli
 .btn,.cta,.add-btn,.addbtn,button[class*=add],.product button:not(.fav):not(.heart),.pbody button,.lang-btn,.filter.active,.chip.active{background:#132c4a!important;background-image:none!important;color:#fff!important;border-color:#132c4a!important}
 .btn:hover,.cta:hover,.add-btn:hover,button[class*=add]:hover,.product button:not(.fav):not(.heart):hover{background:#0d2440!important;background-image:none!important}
 @media(max-width:900px){.hero{min-height:0!important;margin-top:12px!important}.hero-img{height:220px!important;min-height:220px!important}.hero-text{padding:24px 22px 30px!important}.hero h1{font-size:34px!important}.hero p{font-size:15px!important}.hero-points{margin-top:18px!important;gap:14px!important}}
+
+/* v28 hero height lock + favorite heart */
+.hero{height:400px!important;max-height:400px}.hero-img{height:400px!important;max-height:400px;overflow:hidden}.hero-img img{height:100%!important;width:100%!important;object-fit:cover!important}
+.product .fav,.fav{background:rgba(255,255,255,.9)!important;color:#132c4a!important;border:1px solid rgba(19,44,74,.2)!important;box-shadow:0 8px 20px rgba(13,36,64,.15)}
+@media(max-width:900px){.hero{height:auto!important;max-height:none}.hero-img{height:220px!important;max-height:220px}}
