@@ -322,3 +322,6 @@ html[dir=ltr] .wa-float{inset-inline-start:auto;inset-inline-end:16px}
 html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea{text-align:left}
 html[dir=rtl] .lang-btn{font-family:inherit}
 @media(max-width:900px){.lang-btn{min-width:50px;height:40px;padding:0 10px;font-size:13px}}
+
+.hero-points span,.hero-points b{color:#f7f1e3!important}.hero-points svg{color:#f7f1e3!important}
+
