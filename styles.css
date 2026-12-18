@@ -118,3 +118,15 @@ button .tn-icon,a .tn-icon{pointer-events:none}
 .tn-admin-noresult{display:none;text-align:center;padding:22px 12px;color:var(--mut);font-weight:800;border:1.5px dashed var(--pink2);border-radius:16px;margin-bottom:14px;background:#fffafc}
 .tn-admin-noresult.show{display:block}
 .tn-admin-noresult .tn-icon{width:32px;height:32px;color:var(--pink2);display:block;margin:0 auto 8px}
+
+/* v9.1 search button fixes over global button styles */
+#searchBar .tn-chip{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;white-space:nowrap;padding:8px 16px!important;background:#fff!important;color:var(--navy)!important}
+#searchBar .tn-chip:hover{background:var(--navy)!important;color:#fff!important}
+#searchBar .tn-chip .tn-icon{margin:0}
+#searchBar .tn-search-all{display:flex!important;align-items:center;justify-content:center;width:100%!important;white-space:nowrap;padding:14px!important;background:linear-gradient(135deg,var(--navy2),var(--navy))!important;color:#fff!important}
+#searchBar .tn-result-add{background:var(--navy)!important;color:#fff!important;padding:0!important}
+#searchBar .tn-result-add:hover{background:var(--rose)!important}
+#searchBar .tn-search-clear{padding:0!important;width:32px!important;height:32px!important}
+#searchBar #searchClose{padding:0!important;width:44px!important;height:44px!important;flex:0 0 44px}
+#searchBar .tn-recent-clear{background:none!important;padding:0!important;width:auto!important}
+.tn-admin-search .tn-admin-clear{padding:0!important;width:30px!important;height:30px!important}
