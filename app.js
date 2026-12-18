@@ -196,7 +196,7 @@ function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u06
 function toks(q){return norm(q).split(' ').filter(Boolean);}
 function textMatch(text,q){const t=norm(text),compact=t.replace(/[\s-]/g,'');return toks(q).every(w=>t.includes(w)||compact.includes(w.replace(/[\s-]/g,'')));}
 function catLabel(p){try{const c=CATS[p.cat];return typeof c==='string'?c:(c&&c.ar)||p.cat||'';}catch(e){return p.cat||'';}}
-function prodText(p){return [p.nameAr,p.nameEn,p.desc,catLabel(p),p.cat,p.price,(p.variants||[]).map(v=>typeof v==='string'?v:(v&&v.name)||'').join(' ')].join(' ');}
+function prodText(p){const base=[p.nameAr,p.nameEn,p.desc,catLabel(p),p.cat,p.price,(p.variants||[]).map(v=>typeof v==='string'?v:(v&&v.name)||'').join(' ')].join(' ');const A={vanilla:'فانيلا فانيليا',strawberry:'فراولة',peach:'خوخ',velvet:'فيلفت',sauvage:'سوفاج',strong:'سترونج',laxis:'لاكسيس',victoria:'فيكتوريا',secret:'سيكريت',sugar:'شوجر',serum:'سيروم',shampoo:'شامبو',splash:'سبلاش',sunblock:'صن بلوك',gloss:'جلوس',butter:'باتر زبدة',soap:'صابون',cream:'كريم',hair:'شعر',skin:'بشرة',body:'جسم',men:'رجالي',women:'بناتي حريمي',growth:'تطويل',dandruff:'قشرة',purity:'نقاء',frizz:'هيشان',fall:'تساقط'};const low=base.toLowerCase();let extra='';Object.keys(A).forEach(k=>{if(low.includes(k))extra+=' '+A[k];});return base+extra;}
 function score(p,q){const n=norm(q),ar=norm(p.nameAr),en=norm(p.nameEn);let s=0;
  if(ar===n||en===n)s+=120; if(ar.startsWith(n))s+=70; if(en.startsWith(n))s+=60;
  if(ar.includes(n))s+=50; if(en.includes(n))s+=45; if(norm(catLabel(p)).includes(n))s+=25;
