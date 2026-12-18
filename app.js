@@ -630,3 +630,8 @@ document.getElementById('heroReset').onclick=async()=>{if(!db||!user)return toas
 loadHero()}
 function init(){build();loadHero()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1500)})();
+
+/* v27 hero cache sync + service worker auto update */
+(function(){async function syncHero(){try{if(!db)return;const s=await db.collection('settings').doc('site').get();const d=s.exists?s.data():null;const img=document.getElementById('heroImg')||document.querySelector('.hero-img img');if(d&&d.heroImage){const u=driveUrl(d.heroImage);try{localStorage.setItem('tn_hero',u)}catch(e){}if(img&&img.src!==u)img.src=u}else{try{localStorage.removeItem('tn_hero')}catch(e){}}}catch(e){}}
+setTimeout(syncHero,800);setInterval(syncHero,60000);
+if('serviceWorker' in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||refreshing)return;refreshing=true;location.reload()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),60000)}).catch(()=>{})})}})();
