@@ -428,3 +428,19 @@ footer .admin-nav-link{display:inline-block;margin:8px;background:rgba(174,191,2
 #admin button:hover{background:#0d2440!important}
 #admin table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.75);border-radius:16px;overflow:hidden}#admin th{background:#132c4a;color:#f7f1e3;padding:12px;text-align:right}#admin td{padding:11px 12px;border-bottom:1px solid rgba(168,191,202,.5);color:#24384d}
 @media(max-width:900px){#admin{padding:18px 14px!important;margin:22px 12px!important}.admin-gate-in{flex-direction:column;align-items:stretch;text-align:center}}
+
+/* v34 product editor */
+.prod-editor{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start;margin:14px 0 18px}
+.prod-preview{position:relative;background:rgba(247,241,227,.95);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:16px;box-shadow:0 20px 44px rgba(13,36,64,.16);text-align:right}
+.prod-preview img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:18px;padding:6px;box-sizing:border-box}
+.pp-badge{position:absolute;top:26px;inset-inline-start:26px;background:#132c4a;color:#fff;padding:6px 14px;border-radius:999px;font-weight:900;z-index:2}
+.pp-cat{color:#5f7f92;font-weight:900;font-size:13px;margin-top:12px}.prod-preview h4{margin:4px 0;color:#132c4a;font-size:20px}.pp-en{color:#5f7f92;font-size:13px}.prod-preview p{color:#43586b;line-height:1.7;font-size:14px;min-height:44px}
+.pp-price{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.pp-price b{color:#132c4a;font-size:20px}.pp-price s{color:#8aa0b0}.pp-price span{background:#aebfca;color:#0d2440;padding:4px 12px;border-radius:999px;font-weight:900;font-size:13px}
+.pp-add{width:100%}
+.prod-tools{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.72);border:1px dashed #aebfca;border-radius:20px;padding:18px;color:#43586b;line-height:1.8}
+.prod-form{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 16px;background:rgba(255,255,255,.72);border:1px solid rgba(168,191,202,.7);border-radius:22px;padding:20px}
+.prod-form label{display:flex;flex-direction:column;gap:7px;font-weight:900;color:#132c4a;font-size:14px}
+.prod-form input,.prod-form select,.prod-form textarea{width:100%;box-sizing:border-box}
+.prod-form input[type=file]{background:#f3ead9!important;border:1.5px dashed #5f7f92!important;padding:16px!important;cursor:pointer}
+.prod-form input[type=checkbox]{width:22px;height:22px;accent-color:#132c4a}
+@media(max-width:900px){.prod-editor{grid-template-columns:1fr}.prod-preview{max-width:340px;margin:auto;width:100%;box-sizing:border-box}.prod-form{grid-template-columns:1fr;padding:16px}}
