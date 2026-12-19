@@ -468,3 +468,15 @@ h1,h2,h3,h4,.section-title,.hero h1{font-family:'Tajawal','Cairo',sans-serif!imp
 html[dir=ltr] body,html[dir=ltr] button,html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea,html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3,html[dir=ltr] h4{font-family:'Capriola','Tajawal','Cairo',sans-serif!important}
 .eyebrow,.pp-en,.pen,footer h2,.lang-btn{font-family:'Capriola','Tajawal',sans-serif!important}
 body{line-height:1.75}button{letter-spacing:.1px}
+
+/* v41 heading fonts Katibeh Lateef Aurelia-serif */
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] .section-title,html[dir=rtl] .hero h1{font-family:'Katibeh','Lateef','Tajawal',serif!important;font-weight:400!important;letter-spacing:0!important}
+html[dir=rtl] .hero h1{font-size:clamp(52px,5.6vw,76px)!important;line-height:1.05!important}
+html[dir=rtl] section h2,html[dir=rtl] .cats h2,html[dir=rtl] #products h2,html[dir=rtl] .about h2,html[dir=rtl] .offers h2{font-size:clamp(38px,4vw,52px)!important;line-height:1.15!important}
+html[dir=rtl] h3,html[dir=rtl] h4,html[dir=rtl] .product h3{font-family:'Lateef','Tajawal',serif!important;font-weight:700!important}
+html[dir=rtl] .product h3{font-size:24px!important;line-height:1.35!important}
+html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select,html[dir=rtl] textarea{font-family:'Tajawal','Lateef',sans-serif!important}
+html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3,html[dir=ltr] .section-title,html[dir=ltr] .hero h1{font-family:'Aurelia','Cormorant Garamond',Georgia,serif!important;font-weight:600!important;letter-spacing:.2px}
+html[dir=ltr] .hero h1{font-size:clamp(46px,5vw,68px)!important;line-height:1.05!important}
+html[dir=ltr] body,html[dir=ltr] button,html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea{font-family:'Capriola','Tajawal',sans-serif!important}
+@media(max-width:900px){html[dir=rtl] .hero h1{font-size:52px!important}html[dir=ltr] .hero h1{font-size:44px!important}}
