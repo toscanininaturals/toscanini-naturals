@@ -480,3 +480,4 @@ html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3,html[dir=ltr] .section-title,
 html[dir=ltr] .hero h1{font-size:clamp(46px,5vw,68px)!important;line-height:1.05!important}
 html[dir=ltr] body,html[dir=ltr] button,html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea{font-family:'Capriola','Tajawal',sans-serif!important}
 @media(max-width:900px){html[dir=rtl] .hero h1{font-size:52px!important}html[dir=ltr] .hero h1{font-size:44px!important}}
+.hero{min-height:500px!important}.hero-text{padding-bottom:56px!important}
